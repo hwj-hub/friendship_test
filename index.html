@@ -339,6 +339,35 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
   #printArea img{display:block;width:210mm;height:297mm;object-fit:contain}
 }
 #sendScore{flex-basis:100%}
+
+/* ══════════ 그림(이모지 일러스트) ══════════ 질문마다 큰 그림 + 갈래 배지, 보기마다 작은 그림 */
+.qill{position:relative;flex:0 0 auto;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--card)),color-mix(in srgb,var(--accent2) 16%,var(--card)));
+  font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;animation:qpop .35s ease-out}
+.qill .m{font-size:40px;line-height:1}
+.qill .b{position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:15px;line-height:1;background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.qill.sm{width:44px;height:44px;border-radius:12px;animation:none}
+.qill.sm .m{font-size:25px}
+.qill.sm .b{width:20px;height:20px;font-size:11px;right:-4px;bottom:-4px}
+.qill.xs{width:38px;height:38px;border-radius:11px;animation:none}
+.qill.xs .m{font-size:21px}
+.qill.xs .b{display:none}
+@keyframes qpop{from{transform:scale(.82);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qill{animation:none}}
+.qrow{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+.qrow .qtext{margin:0;flex:1;min-width:0}
+@media (max-width:380px){.qill{width:62px;height:62px}.qill .m{font-size:34px}}
+.qinrow{display:flex;align-items:center;gap:10px}
+.qinrow .qin{flex:1 1 auto;min-width:0}
+.oinw{position:relative;flex:1 1 auto;min-width:0;display:flex}
+.oinw .oin{width:100%}
+.oem{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;pointer-events:none;
+  font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.oem+.oin{padding-left:38px}
+.oe2{flex:0 0 auto;width:34px;text-align:center;font-size:26px;line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.rlist li{flex-direction:row;align-items:center;gap:10px}
+.rbody{display:flex;flex-direction:column;gap:2px;min-width:0}
 </style>
 </head>
 <body>
@@ -436,7 +465,7 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
   <section class="card hide" id="qCard" aria-live="polite">
     <div class="qtop"><div class="qbar" aria-hidden="true"><i id="qBar"></i></div><span class="qnum" id="qNum">1 / 10</span></div>
     <div class="qmeta"><span id="qWho"></span><span id="qScore"></span></div>
-    <p class="qtext" id="qText"></p>
+    <div class="qrow"><div id="qIll"></div><p class="qtext" id="qText"></p></div>
     <div class="opts" id="opts" role="radiogroup" aria-labelledby="qText"></div>
     <p class="qfb hide" id="qFb"></p>
     <button class="btn pri big1 hide" id="qNext" type="button">다음 문제 →</button>
@@ -534,74 +563,74 @@ footer{text-align:center;font-size:12px;font-weight:600;color:var(--muted);paddi
   <p>만들기 화면에서 이 질문들이 갈래별로 골고루 뽑혀 나옵니다. 마음에 안 들면 🔄로 바꾸고, 보기 글자도 내 상황에 맞게 고치세요(예: 「떡볶이·치킨·삼겹살·마라탕」 → 내가 실제로 좋아하는 음식이 들어가게).</p>
   <div class="bank">
   <details open><summary>취향 질문 18개</summary><ol>
-  <li>내가 가장 좋아하는 음식은? <small>(떡볶이 · 치킨 · 삼겹살 · 마라탕)</small></li>
-  <li>내가 제일 좋아하는 계절은? <small>(봄 · 여름 · 가을 · 겨울)</small></li>
-  <li>내가 가장 좋아하는 색은? <small>(파랑 · 빨강 · 초록 · 검정)</small></li>
-  <li>카페에서 내가 제일 자주 시키는 것은? <small>(아이스 아메리카노 · 라테 · 달달한 음료 · 차·티)</small></li>
-  <li>내가 더 좋아하는 쪽은? <small>(강아지 · 고양이 · 둘 다 좋아 · 둘 다 별로)</small></li>
-  <li>내가 꼭 가 보고 싶은 여행지는? <small>(일본 · 유럽 · 미국 · 동남아)</small></li>
-  <li>떡볶이를 먹는다면 내 맵기는? <small>(순한 맛 · 보통 맛 · 매운맛 · 제일 매운맛)</small></li>
-  <li>내 치킨 취향은? <small>(후라이드 · 양념 · 간장 · 반반)</small></li>
-  <li>탕수육을 먹을 때 나는? <small>(부먹 · 찍먹 · 아무거나 · 탕수육 안 먹음)</small></li>
-  <li>민트초코에 대한 내 생각은? <small>(너무 좋아 · 싫어(치약 맛) · 그냥 그래 · 먹어 본 적 없음)</small></li>
-  <li>내가 가장 좋아하는 영화 장르는? <small>(로맨스 · 액션 · 공포·스릴러 · 코미디)</small></li>
-  <li>쉬는 날 내가 제일 하고 싶은 것은? <small>(집에서 뒹굴기 · 맛집 가기 · 여행 가기 · 친구 만나기)</small></li>
-  <li>내가 즐겨 듣는 음악은? <small>(아이돌 노래 · 발라드 · 힙합 · 팝송)</small></li>
-  <li>라면을 끓일 때 나는? <small>(꼬들꼬들 · 푹 익혀서 · 국물 많이 · 계란 꼭 넣기)</small></li>
-  <li>내가 더 좋아하는 쪽은? <small>(바다 · 산 · 도시 · 캠핑장)</small></li>
-  <li>편의점에서 내가 꼭 사는 것은? <small>(과자 · 아이스크림 · 삼각김밥 · 음료)</small></li>
-  <li>내가 가장 좋아하는 과일은? <small>(딸기 · 수박 · 귤 · 복숭아)</small></li>
-  <li>내가 더 좋아하는 날씨는? <small>(맑은 날 · 비 오는 날 · 눈 오는 날 · 흐린 날)</small></li>
+  <li>🍴 내가 가장 좋아하는 음식은? <small>(🍢 떡볶이 · 🍗 치킨 · 🥓 삼겹살 · 🍲 마라탕)</small></li>
+  <li>📅 내가 제일 좋아하는 계절은? <small>(🌸 봄 · ☀️ 여름 · 🍁 가을 · ⛄ 겨울)</small></li>
+  <li>🎨 내가 가장 좋아하는 색은? <small>(💙 파랑 · ❤️ 빨강 · 💚 초록 · 🖤 검정)</small></li>
+  <li>☕ 카페에서 내가 제일 자주 시키는 것은? <small>(🧊 아이스 아메리카노 · 🥛 라테 · 🧋 달달한 음료 · 🍵 차·티)</small></li>
+  <li>🐾 내가 더 좋아하는 쪽은? <small>(🐶 강아지 · 🐱 고양이 · 💕 둘 다 좋아 · 🙅 둘 다 별로)</small></li>
+  <li>✈️ 내가 꼭 가 보고 싶은 여행지는? <small>(🗼 일본 · 🏰 유럽 · 🗽 미국 · 🏝️ 동남아)</small></li>
+  <li>🌶️ 떡볶이를 먹는다면 내 맵기는? <small>(😊 순한 맛 · 😋 보통 맛 · 🥵 매운맛 · 🔥 제일 매운맛)</small></li>
+  <li>🐔 내 치킨 취향은? <small>(🍗 후라이드 · 🍅 양념 · 🥢 간장 · ☯️ 반반)</small></li>
+  <li>🥡 탕수육을 먹을 때 나는? <small>(🌊 부먹 · 🥢 찍먹 · 🤷 아무거나 · 🙅 탕수육 안 먹음)</small></li>
+  <li>🍫 민트초코에 대한 내 생각은? <small>(😍 너무 좋아 · 🪥 싫어(치약 맛) · 😐 그냥 그래 · ❓ 먹어 본 적 없음)</small></li>
+  <li>🎬 내가 가장 좋아하는 영화 장르는? <small>(💘 로맨스 · 💥 액션 · 👻 공포·스릴러 · 😂 코미디)</small></li>
+  <li>🏖️ 쉬는 날 내가 제일 하고 싶은 것은? <small>(🛋️ 집에서 뒹굴기 · 🍜 맛집 가기 · 🧳 여행 가기 · 👯 친구 만나기)</small></li>
+  <li>🎵 내가 즐겨 듣는 음악은? <small>(🌟 아이돌 노래 · 🎹 발라드 · 🎧 힙합 · 🎸 팝송)</small></li>
+  <li>🍜 라면을 끓일 때 나는? <small>(⚡ 꼬들꼬들 · ⏳ 푹 익혀서 · 🥣 국물 많이 · 🥚 계란 꼭 넣기)</small></li>
+  <li>🧭 내가 더 좋아하는 쪽은? <small>(🌊 바다 · ⛰️ 산 · 🏙️ 도시 · 🏕️ 캠핑장)</small></li>
+  <li>🏪 편의점에서 내가 꼭 사는 것은? <small>(🍪 과자 · 🍦 아이스크림 · 🍙 삼각김밥 · 🥤 음료)</small></li>
+  <li>🧺 내가 가장 좋아하는 과일은? <small>(🍓 딸기 · 🍉 수박 · 🍊 귤 · 🍑 복숭아)</small></li>
+  <li>🌈 내가 더 좋아하는 날씨는? <small>(☀️ 맑은 날 · 🌧️ 비 오는 날 · ❄️ 눈 오는 날 · ☁️ 흐린 날)</small></li>
   </ol></details>
   <details><summary>습관 질문 12개</summary><ol>
-  <li>나는 아침형일까 저녁형일까? <small>(완전 아침형 · 살짝 아침형 · 살짝 저녁형 · 완전 올빼미)</small></li>
-  <li>알람이 울리면 나는? <small>(바로 일어난다 · 5분만 더 · 알람 여러 개 필수 · 알람을 못 듣는다)</small></li>
-  <li>약속 시간에 나는 보통? <small>(10분 일찍 · 딱 맞춰 · 5분쯤 늦게 · 많이 늦게)</small></li>
-  <li>스트레스를 받으면 나는? <small>(먹는다 · 잔다 · 수다 떤다 · 혼자 있는다)</small></li>
-  <li>휴대폰 배터리가 몇 %면 불안해질까? <small>(50% · 30% · 10% · 꺼져도 괜찮아)</small></li>
-  <li>내 방 상태는 보통? <small>(깔끔 그 자체 · 적당히 정리 · 정리된 혼돈 · 말하지 말자)</small></li>
-  <li>내가 잠들기 전에 마지막으로 하는 것은? <small>(휴대폰 보기 · 음악 듣기 · 바로 잔다 · 영상 틀어 놓기)</small></li>
-  <li>쇼핑할 때 나는? <small>(바로 산다 · 장바구니에 담아 두고 고민 · 후기를 끝까지 본다 · 친구에게 물어본다)</small></li>
-  <li>답장 속도로 보면 나는? <small>(보자마자 답장 · 틈날 때 답장 · 읽고 깜빡 · 알림을 꺼 둔다)</small></li>
-  <li>사진을 찍을 때 나는? <small>(찍어 주는 쪽 · 찍히는 쪽 · 음식만 찍는다 · 사진을 잘 안 찍는다)</small></li>
-  <li>배달 앱에서 메뉴를 고를 때 나는? <small>(늘 먹던 것 · 새로운 것 도전 · 친구가 고른 것 · 한참 고민)</small></li>
-  <li>노래방에 가면 나는? <small>(마이크를 안 놓는다 · 분위기 띄우기 담당 · 듣는 쪽 · 노래방을 안 간다)</small></li>
+  <li>⏰ 나는 아침형일까 저녁형일까? <small>(🌅 완전 아침형 · 🌤️ 살짝 아침형 · 🌆 살짝 저녁형 · 🦉 완전 올빼미)</small></li>
+  <li>🛏️ 알람이 울리면 나는? <small>(🏃 바로 일어난다 · 😪 5분만 더 · 🔔 알람 여러 개 필수 · 😴 알람을 못 듣는다)</small></li>
+  <li>🕐 약속 시간에 나는 보통? <small>(🐇 10분 일찍 · 🎯 딱 맞춰 · 🐢 5분쯤 늦게 · 🐌 많이 늦게)</small></li>
+  <li>😤 스트레스를 받으면 나는? <small>(🍔 먹는다 · 😴 잔다 · 🗣️ 수다 떤다 · 🚪 혼자 있는다)</small></li>
+  <li>📱 휴대폰 배터리가 몇 %면 불안해질까? <small>(🔋 50% · ⚠️ 30% · 🚨 10% · 😎 꺼져도 괜찮아)</small></li>
+  <li>🏠 내 방 상태는 보통? <small>(✨ 깔끔 그 자체 · 👌 적당히 정리 · 🌀 정리된 혼돈 · 🙈 말하지 말자)</small></li>
+  <li>🌙 내가 잠들기 전에 마지막으로 하는 것은? <small>(📱 휴대폰 보기 · 🎧 음악 듣기 · 💤 바로 잔다 · 📺 영상 틀어 놓기)</small></li>
+  <li>🛍️ 쇼핑할 때 나는? <small>(💳 바로 산다 · 🛒 장바구니에 담아 두고 고민 · 🔍 후기를 끝까지 본다 · 💬 친구에게 물어본다)</small></li>
+  <li>💬 답장 속도로 보면 나는? <small>(⚡ 보자마자 답장 · 🙂 틈날 때 답장 · 😅 읽고 깜빡 · 🔕 알림을 꺼 둔다)</small></li>
+  <li>📷 사진을 찍을 때 나는? <small>(📸 찍어 주는 쪽 · 🤳 찍히는 쪽 · 🍰 음식만 찍는다 · 🙅 사진을 잘 안 찍는다)</small></li>
+  <li>🛵 배달 앱에서 메뉴를 고를 때 나는? <small>(🔁 늘 먹던 것 · 🆕 새로운 것 도전 · 👉 친구가 고른 것 · 🤔 한참 고민)</small></li>
+  <li>🎶 노래방에 가면 나는? <small>(🎤 마이크를 안 놓는다 · 🥳 분위기 띄우기 담당 · 👏 듣는 쪽 · 🙅 노래방을 안 간다)</small></li>
   </ol></details>
   <details><summary>성격 질문 12개</summary><ol>
-  <li>나를 한 단어로 말하면? <small>(밝다 · 차분하다 · 엉뚱하다 · 다정하다)</small></li>
-  <li>나는 외향형일까 내향형일까? <small>(완전 외향형 · 살짝 외향형 · 살짝 내향형 · 완전 내향형)</small></li>
-  <li>화가 나면 나는? <small>(바로 말한다 · 참았다가 터진다 · 말이 없어진다 · 금방 잊는다)</small></li>
-  <li>모임에서 나는 보통? <small>(분위기 메이커 · 맞장구 담당 · 조용히 듣는 편 · 먼저 집에 간다)</small></li>
-  <li>나는 계획형일까 즉흥형일까? <small>(분 단위 계획 · 큰 틀만 계획 · 거의 즉흥 · 완전 즉흥)</small></li>
-  <li>고민이 생기면 나는? <small>(친구에게 털어놓는다 · 혼자 생각한다 · 검색해 본다 · 일단 잔다)</small></li>
-  <li>내가 가장 듣기 좋아하는 말은? <small>(고마워 · 잘했어 · 보고 싶어 · 맛있는 거 먹자)</small></li>
-  <li>나는 눈물이 많은 편일까? <small>(영화 보면 늘 운다 · 가끔 운다 · 거의 안 운다 · 숨어서 운다)</small></li>
-  <li>칭찬을 들으면 나는? <small>(신나서 티 난다 · 쑥스러워 손사래 · 아닌 척 좋아한다 · 의심부터 한다)</small></li>
-  <li>내가 제일 무서워하는 것은? <small>(벌레 · 귀신 · 높은 곳 · 어색한 침묵)</small></li>
-  <li>나는 길치일까? <small>(지도 없이도 척척 · 지도만 있으면 OK · 지도가 있어도 헤맨다 · 같은 길도 헤맨다)</small></li>
-  <li>내 웃음 소리는? <small>(박수 치며 웃는다 · 소리 없이 웃는다 · 크게 빵 터진다 · 웃음을 참는다)</small></li>
+  <li>💭 나를 한 단어로 말하면? <small>(☀️ 밝다 · 🌙 차분하다 · 🤪 엉뚱하다 · 🤗 다정하다)</small></li>
+  <li>👥 나는 외향형일까 내향형일까? <small>(📣 완전 외향형 · 🙋 살짝 외향형 · 🙂 살짝 내향형 · 🏠 완전 내향형)</small></li>
+  <li>😠 화가 나면 나는? <small>(💢 바로 말한다 · 🌋 참았다가 터진다 · 🤐 말이 없어진다 · 🍃 금방 잊는다)</small></li>
+  <li>🎊 모임에서 나는 보통? <small>(🎉 분위기 메이커 · 👍 맞장구 담당 · 👂 조용히 듣는 편 · 🏃 먼저 집에 간다)</small></li>
+  <li>📒 나는 계획형일까 즉흥형일까? <small>(📋 분 단위 계획 · 🗺️ 큰 틀만 계획 · 🎲 거의 즉흥 · 🌪️ 완전 즉흥)</small></li>
+  <li>☁️ 고민이 생기면 나는? <small>(📞 친구에게 털어놓는다 · 🤔 혼자 생각한다 · 🔎 검색해 본다 · 💤 일단 잔다)</small></li>
+  <li>💌 내가 가장 듣기 좋아하는 말은? <small>(🙏 고마워 · 👏 잘했어 · 🥺 보고 싶어 · 🍖 맛있는 거 먹자)</small></li>
+  <li>💧 나는 눈물이 많은 편일까? <small>(😭 영화 보면 늘 운다 · 🥲 가끔 운다 · 😐 거의 안 운다 · 🙈 숨어서 운다)</small></li>
+  <li>🌟 칭찬을 들으면 나는? <small>(😆 신나서 티 난다 · ☺️ 쑥스러워 손사래 · 😏 아닌 척 좋아한다 · 🤨 의심부터 한다)</small></li>
+  <li>😱 내가 제일 무서워하는 것은? <small>(🐛 벌레 · 👻 귀신 · 🏢 높은 곳 · 😶 어색한 침묵)</small></li>
+  <li>🚶 나는 길치일까? <small>(🧭 지도 없이도 척척 · 🗺️ 지도만 있으면 OK · 😵 지도가 있어도 헤맨다 · 🌀 같은 길도 헤맨다)</small></li>
+  <li>😄 내 웃음 소리는? <small>(👏 박수 치며 웃는다 · 🤭 소리 없이 웃는다 · 🤣 크게 빵 터진다 · 😬 웃음을 참는다)</small></li>
   </ol></details>
   <details><summary>우리 사이 질문 10개</summary><ol>
-  <li>나와 처음 만난 곳은? <small>(학교 · 회사·일터 · 모임·동아리 · 온라인)</small></li>
-  <li>우리가 같이 가장 많이 한 것은? <small>(맛집 탐방 · 수다 · 카페 투어 · 게임)</small></li>
-  <li>내가 너에게 제일 자주 보내는 것은? <small>(웃긴 짤 · 맛집 링크 · 「뭐 해?」 · 긴 고민 상담)</small></li>
-  <li>우리 첫인상에 가장 가까운 것은? <small>(처음부터 잘 맞았다 · 어색했다 · 무서웠다 · 기억 안 난다)</small></li>
-  <li>내가 생각하는 우리 사이는? <small>(가족 같은 사이 · 말 안 해도 아는 사이 · 같이 있으면 웃긴 사이 · 아직 알아 가는 사이)</small></li>
-  <li>둘이 만나면 보통 몇 시간 놀까? <small>(1~2시간 · 반나절 · 하루 종일 · 밤새도록)</small></li>
-  <li>우리가 싸운다면 먼저 연락하는 쪽은? <small>(나 · 너 · 동시에 · 싸운 적 없음)</small></li>
-  <li>네 생일에 내가 주고 싶은 선물은? <small>(편지 · 기프티콘 · 같이 밥 먹기 · 깜짝 파티)</small></li>
-  <li>나는 너를 휴대폰에 뭐라고 저장했을까? <small>(이름 그대로 · 별명 · 이모티콘과 함께 · 비밀)</small></li>
-  <li>내가 힘들 때 제일 먼저 찾는 사람은? <small>(너 · 가족 · 다른 친구 · 혼자 이겨 낸다)</small></li>
+  <li>📍 나와 처음 만난 곳은? <small>(🏫 학교 · 💼 회사·일터 · 🎳 모임·동아리 · 💻 온라인)</small></li>
+  <li>👫 우리가 같이 가장 많이 한 것은? <small>(🍝 맛집 탐방 · 💬 수다 · ☕ 카페 투어 · 🎮 게임)</small></li>
+  <li>📨 내가 너에게 제일 자주 보내는 것은? <small>(🤣 웃긴 짤 · 🔗 맛집 링크 · 👋 「뭐 해?」 · 📜 긴 고민 상담)</small></li>
+  <li>👀 우리 첫인상에 가장 가까운 것은? <small>(💞 처음부터 잘 맞았다 · 😶 어색했다 · 😨 무서웠다 · 🤷 기억 안 난다)</small></li>
+  <li>🤝 내가 생각하는 우리 사이는? <small>(🏡 가족 같은 사이 · 🤫 말 안 해도 아는 사이 · 😂 같이 있으면 웃긴 사이 · 🌱 아직 알아 가는 사이)</small></li>
+  <li>⌛ 둘이 만나면 보통 몇 시간 놀까? <small>(🕐 1~2시간 · 🌗 반나절 · 🌞 하루 종일 · 🌙 밤새도록)</small></li>
+  <li>📞 우리가 싸운다면 먼저 연락하는 쪽은? <small>(🙋 나 · 👉 너 · 🤝 동시에 · 🕊️ 싸운 적 없음)</small></li>
+  <li>🎂 네 생일에 내가 주고 싶은 선물은? <small>(✉️ 편지 · 🎁 기프티콘 · 🍲 같이 밥 먹기 · 🎉 깜짝 파티)</small></li>
+  <li>📇 나는 너를 휴대폰에 뭐라고 저장했을까? <small>(📛 이름 그대로 · 🏷️ 별명 · 😊 이모티콘과 함께 · 🤫 비밀)</small></li>
+  <li>🆘 내가 힘들 때 제일 먼저 찾는 사람은? <small>(💌 너 · 🏠 가족 · 👥 다른 친구 · 💪 혼자 이겨 낸다)</small></li>
   </ol></details>
   <details><summary>만약에 질문 8개</summary><ol>
-  <li>복권 1등에 당첨되면 나는? <small>(집부터 산다 · 세계 여행 · 일단 저축 · 친구들에게 한턱)</small></li>
-  <li>하루 동안 투명 인간이 되면 나는? <small>(몰래 여행 · 하루 종일 잠 · 친구 몰래 지켜보기 · 아무것도 안 한다)</small></li>
-  <li>무인도에 하나만 가져간다면? <small>(휴대폰 · 라면 · 친구 · 칼)</small></li>
-  <li>좀비가 나타나면 나는? <small>(맨 앞에서 싸운다 · 숨는다 · 제일 먼저 물린다 · 리더가 된다)</small></li>
-  <li>다시 태어난다면 나는? <small>(고양이 · 부자 집 강아지 · 나무 · 다시 나)</small></li>
-  <li>평생 하나만 먹어야 한다면? <small>(밥 · 빵 · 면 · 고기)</small></li>
-  <li>초능력을 하나 고른다면? <small>(순간 이동 · 시간 멈추기 · 마음 읽기 · 하늘 날기)</small></li>
-  <li>타임머신을 타면 나는? <small>(과거로 · 미래로 · 안 탄다 · 공룡 보러)</small></li>
+  <li>💰 복권 1등에 당첨되면 나는? <small>(🏠 집부터 산다 · 🌍 세계 여행 · 🏦 일단 저축 · 🍻 친구들에게 한턱)</small></li>
+  <li>🕶️ 하루 동안 투명 인간이 되면 나는? <small>(🧳 몰래 여행 · 😴 하루 종일 잠 · 👀 친구 몰래 지켜보기 · 🛋️ 아무것도 안 한다)</small></li>
+  <li>🏝️ 무인도에 하나만 가져간다면? <small>(📱 휴대폰 · 🍜 라면 · 👫 친구 · 🔪 칼)</small></li>
+  <li>🧟 좀비가 나타나면 나는? <small>(⚔️ 맨 앞에서 싸운다 · 🙈 숨는다 · 😵 제일 먼저 물린다 · 👑 리더가 된다)</small></li>
+  <li>👶 다시 태어난다면 나는? <small>(🐱 고양이 · 🐕 부자 집 강아지 · 🌳 나무 · 🙂 다시 나)</small></li>
+  <li>🍴 평생 하나만 먹어야 한다면? <small>(🍚 밥 · 🍞 빵 · 🍜 면 · 🥩 고기)</small></li>
+  <li>🦸 초능력을 하나 고른다면? <small>(🌀 순간 이동 · ⏸️ 시간 멈추기 · 💭 마음 읽기 · 🕊️ 하늘 날기)</small></li>
+  <li>🚀 타임머신을 타면 나는? <small>(⏪ 과거로 · ⏩ 미래로 · 🙅 안 탄다 · 🦖 공룡 보러)</small></li>
   </ol></details>
   </div>
 </section>
@@ -751,71 +780,73 @@ const cleanName = s => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace
 
 /* ════════════════════════════════════════════════════════════
    질문 모음 — 출제자가 「나」로 묻는 말투. 친구는 그대로 읽고 출제자를 떠올려 고른다
-   [갈래, 질문, 보기 4개]  · 번호(배열 순서)가 링크에 들어가므로 순서를 바꾸지 말고 뒤에만 붙인다
+   [갈래, 질문, 보기 4개, 질문 그림, 보기 그림 4개] — 그림은 이모지(글꼴 하나로 오프라인에서도 보인다)  · 번호(배열 순서)가 링크에 들어가므로 순서를 바꾸지 말고 뒤에만 붙인다
    갈래: f 취향 · h 습관 · p 성격 · u 우리 사이 · i 만약에
    ════════════════════════════════════════════════════════════ */
 const CATS = { f: '취향', h: '습관', p: '성격', u: '우리 사이', i: '만약에' };
+/* 갈래 배지 — 질문 그림 오른쪽 아래 작은 동그라미 */
+const CAT_E = { f: '💖', h: '⏰', p: '🧠', u: '🤝', i: '🔮', x: '✏️' };
 const BANK = [
-  ['f', '내가 가장 좋아하는 음식은?', ['떡볶이', '치킨', '삼겹살', '마라탕']],
-  ['f', '내가 제일 좋아하는 계절은?', ['봄', '여름', '가을', '겨울']],
-  ['f', '내가 가장 좋아하는 색은?', ['파랑', '빨강', '초록', '검정']],
-  ['f', '카페에서 내가 제일 자주 시키는 것은?', ['아이스 아메리카노', '라테', '달달한 음료', '차·티']],
-  ['f', '내가 더 좋아하는 쪽은?', ['강아지', '고양이', '둘 다 좋아', '둘 다 별로']],
-  ['f', '내가 꼭 가 보고 싶은 여행지는?', ['일본', '유럽', '미국', '동남아']],
-  ['f', '떡볶이를 먹는다면 내 맵기는?', ['순한 맛', '보통 맛', '매운맛', '제일 매운맛']],
-  ['f', '내 치킨 취향은?', ['후라이드', '양념', '간장', '반반']],
-  ['f', '탕수육을 먹을 때 나는?', ['부먹', '찍먹', '아무거나', '탕수육 안 먹음']],
-  ['f', '민트초코에 대한 내 생각은?', ['너무 좋아', '싫어(치약 맛)', '그냥 그래', '먹어 본 적 없음']],
-  ['f', '내가 가장 좋아하는 영화 장르는?', ['로맨스', '액션', '공포·스릴러', '코미디']],
-  ['f', '쉬는 날 내가 제일 하고 싶은 것은?', ['집에서 뒹굴기', '맛집 가기', '여행 가기', '친구 만나기']],
-  ['f', '내가 즐겨 듣는 음악은?', ['아이돌 노래', '발라드', '힙합', '팝송']],
-  ['f', '라면을 끓일 때 나는?', ['꼬들꼬들', '푹 익혀서', '국물 많이', '계란 꼭 넣기']],
-  ['f', '내가 더 좋아하는 쪽은?', ['바다', '산', '도시', '캠핑장']],
-  ['f', '편의점에서 내가 꼭 사는 것은?', ['과자', '아이스크림', '삼각김밥', '음료']],
-  ['f', '내가 가장 좋아하는 과일은?', ['딸기', '수박', '귤', '복숭아']],
-  ['f', '내가 더 좋아하는 날씨는?', ['맑은 날', '비 오는 날', '눈 오는 날', '흐린 날']],
-  ['h', '나는 아침형일까 저녁형일까?', ['완전 아침형', '살짝 아침형', '살짝 저녁형', '완전 올빼미']],
-  ['h', '알람이 울리면 나는?', ['바로 일어난다', '5분만 더', '알람 여러 개 필수', '알람을 못 듣는다']],
-  ['h', '약속 시간에 나는 보통?', ['10분 일찍', '딱 맞춰', '5분쯤 늦게', '많이 늦게']],
-  ['h', '스트레스를 받으면 나는?', ['먹는다', '잔다', '수다 떤다', '혼자 있는다']],
-  ['h', '휴대폰 배터리가 몇 %면 불안해질까?', ['50%', '30%', '10%', '꺼져도 괜찮아']],
-  ['h', '내 방 상태는 보통?', ['깔끔 그 자체', '적당히 정리', '정리된 혼돈', '말하지 말자']],
-  ['h', '내가 잠들기 전에 마지막으로 하는 것은?', ['휴대폰 보기', '음악 듣기', '바로 잔다', '영상 틀어 놓기']],
-  ['h', '쇼핑할 때 나는?', ['바로 산다', '장바구니에 담아 두고 고민', '후기를 끝까지 본다', '친구에게 물어본다']],
-  ['h', '답장 속도로 보면 나는?', ['보자마자 답장', '틈날 때 답장', '읽고 깜빡', '알림을 꺼 둔다']],
-  ['h', '사진을 찍을 때 나는?', ['찍어 주는 쪽', '찍히는 쪽', '음식만 찍는다', '사진을 잘 안 찍는다']],
-  ['h', '배달 앱에서 메뉴를 고를 때 나는?', ['늘 먹던 것', '새로운 것 도전', '친구가 고른 것', '한참 고민']],
-  ['h', '노래방에 가면 나는?', ['마이크를 안 놓는다', '분위기 띄우기 담당', '듣는 쪽', '노래방을 안 간다']],
-  ['p', '나를 한 단어로 말하면?', ['밝다', '차분하다', '엉뚱하다', '다정하다']],
-  ['p', '나는 외향형일까 내향형일까?', ['완전 외향형', '살짝 외향형', '살짝 내향형', '완전 내향형']],
-  ['p', '화가 나면 나는?', ['바로 말한다', '참았다가 터진다', '말이 없어진다', '금방 잊는다']],
-  ['p', '모임에서 나는 보통?', ['분위기 메이커', '맞장구 담당', '조용히 듣는 편', '먼저 집에 간다']],
-  ['p', '나는 계획형일까 즉흥형일까?', ['분 단위 계획', '큰 틀만 계획', '거의 즉흥', '완전 즉흥']],
-  ['p', '고민이 생기면 나는?', ['친구에게 털어놓는다', '혼자 생각한다', '검색해 본다', '일단 잔다']],
-  ['p', '내가 가장 듣기 좋아하는 말은?', ['고마워', '잘했어', '보고 싶어', '맛있는 거 먹자']],
-  ['p', '나는 눈물이 많은 편일까?', ['영화 보면 늘 운다', '가끔 운다', '거의 안 운다', '숨어서 운다']],
-  ['p', '칭찬을 들으면 나는?', ['신나서 티 난다', '쑥스러워 손사래', '아닌 척 좋아한다', '의심부터 한다']],
-  ['p', '내가 제일 무서워하는 것은?', ['벌레', '귀신', '높은 곳', '어색한 침묵']],
-  ['p', '나는 길치일까?', ['지도 없이도 척척', '지도만 있으면 OK', '지도가 있어도 헤맨다', '같은 길도 헤맨다']],
-  ['p', '내 웃음 소리는?', ['박수 치며 웃는다', '소리 없이 웃는다', '크게 빵 터진다', '웃음을 참는다']],
-  ['u', '나와 처음 만난 곳은?', ['학교', '회사·일터', '모임·동아리', '온라인']],
-  ['u', '우리가 같이 가장 많이 한 것은?', ['맛집 탐방', '수다', '카페 투어', '게임']],
-  ['u', '내가 너에게 제일 자주 보내는 것은?', ['웃긴 짤', '맛집 링크', '「뭐 해?」', '긴 고민 상담']],
-  ['u', '우리 첫인상에 가장 가까운 것은?', ['처음부터 잘 맞았다', '어색했다', '무서웠다', '기억 안 난다']],
-  ['u', '내가 생각하는 우리 사이는?', ['가족 같은 사이', '말 안 해도 아는 사이', '같이 있으면 웃긴 사이', '아직 알아 가는 사이']],
-  ['u', '둘이 만나면 보통 몇 시간 놀까?', ['1~2시간', '반나절', '하루 종일', '밤새도록']],
-  ['u', '우리가 싸운다면 먼저 연락하는 쪽은?', ['나', '너', '동시에', '싸운 적 없음']],
-  ['u', '네 생일에 내가 주고 싶은 선물은?', ['편지', '기프티콘', '같이 밥 먹기', '깜짝 파티']],
-  ['u', '나는 너를 휴대폰에 뭐라고 저장했을까?', ['이름 그대로', '별명', '이모티콘과 함께', '비밀']],
-  ['u', '내가 힘들 때 제일 먼저 찾는 사람은?', ['너', '가족', '다른 친구', '혼자 이겨 낸다']],
-  ['i', '복권 1등에 당첨되면 나는?', ['집부터 산다', '세계 여행', '일단 저축', '친구들에게 한턱']],
-  ['i', '하루 동안 투명 인간이 되면 나는?', ['몰래 여행', '하루 종일 잠', '친구 몰래 지켜보기', '아무것도 안 한다']],
-  ['i', '무인도에 하나만 가져간다면?', ['휴대폰', '라면', '친구', '칼']],
-  ['i', '좀비가 나타나면 나는?', ['맨 앞에서 싸운다', '숨는다', '제일 먼저 물린다', '리더가 된다']],
-  ['i', '다시 태어난다면 나는?', ['고양이', '부자 집 강아지', '나무', '다시 나']],
-  ['i', '평생 하나만 먹어야 한다면?', ['밥', '빵', '면', '고기']],
-  ['i', '초능력을 하나 고른다면?', ['순간 이동', '시간 멈추기', '마음 읽기', '하늘 날기']],
-  ['i', '타임머신을 타면 나는?', ['과거로', '미래로', '안 탄다', '공룡 보러']]
+  ['f', '내가 가장 좋아하는 음식은?', ['떡볶이', '치킨', '삼겹살', '마라탕'], '🍴', ['🍢', '🍗', '🥓', '🍲']],
+  ['f', '내가 제일 좋아하는 계절은?', ['봄', '여름', '가을', '겨울'], '📅', ['🌸', '☀️', '🍁', '⛄']],
+  ['f', '내가 가장 좋아하는 색은?', ['파랑', '빨강', '초록', '검정'], '🎨', ['💙', '❤️', '💚', '🖤']],
+  ['f', '카페에서 내가 제일 자주 시키는 것은?', ['아이스 아메리카노', '라테', '달달한 음료', '차·티'], '☕', ['🧊', '🥛', '🧋', '🍵']],
+  ['f', '내가 더 좋아하는 쪽은?', ['강아지', '고양이', '둘 다 좋아', '둘 다 별로'], '🐾', ['🐶', '🐱', '💕', '🙅']],
+  ['f', '내가 꼭 가 보고 싶은 여행지는?', ['일본', '유럽', '미국', '동남아'], '✈️', ['🗼', '🏰', '🗽', '🏝️']],
+  ['f', '떡볶이를 먹는다면 내 맵기는?', ['순한 맛', '보통 맛', '매운맛', '제일 매운맛'], '🌶️', ['😊', '😋', '🥵', '🔥']],
+  ['f', '내 치킨 취향은?', ['후라이드', '양념', '간장', '반반'], '🐔', ['🍗', '🍅', '🥢', '☯️']],
+  ['f', '탕수육을 먹을 때 나는?', ['부먹', '찍먹', '아무거나', '탕수육 안 먹음'], '🥡', ['🌊', '🥢', '🤷', '🙅']],
+  ['f', '민트초코에 대한 내 생각은?', ['너무 좋아', '싫어(치약 맛)', '그냥 그래', '먹어 본 적 없음'], '🍫', ['😍', '🪥', '😐', '❓']],
+  ['f', '내가 가장 좋아하는 영화 장르는?', ['로맨스', '액션', '공포·스릴러', '코미디'], '🎬', ['💘', '💥', '👻', '😂']],
+  ['f', '쉬는 날 내가 제일 하고 싶은 것은?', ['집에서 뒹굴기', '맛집 가기', '여행 가기', '친구 만나기'], '🏖️', ['🛋️', '🍜', '🧳', '👯']],
+  ['f', '내가 즐겨 듣는 음악은?', ['아이돌 노래', '발라드', '힙합', '팝송'], '🎵', ['🌟', '🎹', '🎧', '🎸']],
+  ['f', '라면을 끓일 때 나는?', ['꼬들꼬들', '푹 익혀서', '국물 많이', '계란 꼭 넣기'], '🍜', ['⚡', '⏳', '🥣', '🥚']],
+  ['f', '내가 더 좋아하는 쪽은?', ['바다', '산', '도시', '캠핑장'], '🧭', ['🌊', '⛰️', '🏙️', '🏕️']],
+  ['f', '편의점에서 내가 꼭 사는 것은?', ['과자', '아이스크림', '삼각김밥', '음료'], '🏪', ['🍪', '🍦', '🍙', '🥤']],
+  ['f', '내가 가장 좋아하는 과일은?', ['딸기', '수박', '귤', '복숭아'], '🧺', ['🍓', '🍉', '🍊', '🍑']],
+  ['f', '내가 더 좋아하는 날씨는?', ['맑은 날', '비 오는 날', '눈 오는 날', '흐린 날'], '🌈', ['☀️', '🌧️', '❄️', '☁️']],
+  ['h', '나는 아침형일까 저녁형일까?', ['완전 아침형', '살짝 아침형', '살짝 저녁형', '완전 올빼미'], '⏰', ['🌅', '🌤️', '🌆', '🦉']],
+  ['h', '알람이 울리면 나는?', ['바로 일어난다', '5분만 더', '알람 여러 개 필수', '알람을 못 듣는다'], '🛏️', ['🏃', '😪', '🔔', '😴']],
+  ['h', '약속 시간에 나는 보통?', ['10분 일찍', '딱 맞춰', '5분쯤 늦게', '많이 늦게'], '🕐', ['🐇', '🎯', '🐢', '🐌']],
+  ['h', '스트레스를 받으면 나는?', ['먹는다', '잔다', '수다 떤다', '혼자 있는다'], '😤', ['🍔', '😴', '🗣️', '🚪']],
+  ['h', '휴대폰 배터리가 몇 %면 불안해질까?', ['50%', '30%', '10%', '꺼져도 괜찮아'], '📱', ['🔋', '⚠️', '🚨', '😎']],
+  ['h', '내 방 상태는 보통?', ['깔끔 그 자체', '적당히 정리', '정리된 혼돈', '말하지 말자'], '🏠', ['✨', '👌', '🌀', '🙈']],
+  ['h', '내가 잠들기 전에 마지막으로 하는 것은?', ['휴대폰 보기', '음악 듣기', '바로 잔다', '영상 틀어 놓기'], '🌙', ['📱', '🎧', '💤', '📺']],
+  ['h', '쇼핑할 때 나는?', ['바로 산다', '장바구니에 담아 두고 고민', '후기를 끝까지 본다', '친구에게 물어본다'], '🛍️', ['💳', '🛒', '🔍', '💬']],
+  ['h', '답장 속도로 보면 나는?', ['보자마자 답장', '틈날 때 답장', '읽고 깜빡', '알림을 꺼 둔다'], '💬', ['⚡', '🙂', '😅', '🔕']],
+  ['h', '사진을 찍을 때 나는?', ['찍어 주는 쪽', '찍히는 쪽', '음식만 찍는다', '사진을 잘 안 찍는다'], '📷', ['📸', '🤳', '🍰', '🙅']],
+  ['h', '배달 앱에서 메뉴를 고를 때 나는?', ['늘 먹던 것', '새로운 것 도전', '친구가 고른 것', '한참 고민'], '🛵', ['🔁', '🆕', '👉', '🤔']],
+  ['h', '노래방에 가면 나는?', ['마이크를 안 놓는다', '분위기 띄우기 담당', '듣는 쪽', '노래방을 안 간다'], '🎶', ['🎤', '🥳', '👏', '🙅']],
+  ['p', '나를 한 단어로 말하면?', ['밝다', '차분하다', '엉뚱하다', '다정하다'], '💭', ['☀️', '🌙', '🤪', '🤗']],
+  ['p', '나는 외향형일까 내향형일까?', ['완전 외향형', '살짝 외향형', '살짝 내향형', '완전 내향형'], '👥', ['📣', '🙋', '🙂', '🏠']],
+  ['p', '화가 나면 나는?', ['바로 말한다', '참았다가 터진다', '말이 없어진다', '금방 잊는다'], '😠', ['💢', '🌋', '🤐', '🍃']],
+  ['p', '모임에서 나는 보통?', ['분위기 메이커', '맞장구 담당', '조용히 듣는 편', '먼저 집에 간다'], '🎊', ['🎉', '👍', '👂', '🏃']],
+  ['p', '나는 계획형일까 즉흥형일까?', ['분 단위 계획', '큰 틀만 계획', '거의 즉흥', '완전 즉흥'], '📒', ['📋', '🗺️', '🎲', '🌪️']],
+  ['p', '고민이 생기면 나는?', ['친구에게 털어놓는다', '혼자 생각한다', '검색해 본다', '일단 잔다'], '☁️', ['📞', '🤔', '🔎', '💤']],
+  ['p', '내가 가장 듣기 좋아하는 말은?', ['고마워', '잘했어', '보고 싶어', '맛있는 거 먹자'], '💌', ['🙏', '👏', '🥺', '🍖']],
+  ['p', '나는 눈물이 많은 편일까?', ['영화 보면 늘 운다', '가끔 운다', '거의 안 운다', '숨어서 운다'], '💧', ['😭', '🥲', '😐', '🙈']],
+  ['p', '칭찬을 들으면 나는?', ['신나서 티 난다', '쑥스러워 손사래', '아닌 척 좋아한다', '의심부터 한다'], '🌟', ['😆', '☺️', '😏', '🤨']],
+  ['p', '내가 제일 무서워하는 것은?', ['벌레', '귀신', '높은 곳', '어색한 침묵'], '😱', ['🐛', '👻', '🏢', '😶']],
+  ['p', '나는 길치일까?', ['지도 없이도 척척', '지도만 있으면 OK', '지도가 있어도 헤맨다', '같은 길도 헤맨다'], '🚶', ['🧭', '🗺️', '😵', '🌀']],
+  ['p', '내 웃음 소리는?', ['박수 치며 웃는다', '소리 없이 웃는다', '크게 빵 터진다', '웃음을 참는다'], '😄', ['👏', '🤭', '🤣', '😬']],
+  ['u', '나와 처음 만난 곳은?', ['학교', '회사·일터', '모임·동아리', '온라인'], '📍', ['🏫', '💼', '🎳', '💻']],
+  ['u', '우리가 같이 가장 많이 한 것은?', ['맛집 탐방', '수다', '카페 투어', '게임'], '👫', ['🍝', '💬', '☕', '🎮']],
+  ['u', '내가 너에게 제일 자주 보내는 것은?', ['웃긴 짤', '맛집 링크', '「뭐 해?」', '긴 고민 상담'], '📨', ['🤣', '🔗', '👋', '📜']],
+  ['u', '우리 첫인상에 가장 가까운 것은?', ['처음부터 잘 맞았다', '어색했다', '무서웠다', '기억 안 난다'], '👀', ['💞', '😶', '😨', '🤷']],
+  ['u', '내가 생각하는 우리 사이는?', ['가족 같은 사이', '말 안 해도 아는 사이', '같이 있으면 웃긴 사이', '아직 알아 가는 사이'], '🤝', ['🏡', '🤫', '😂', '🌱']],
+  ['u', '둘이 만나면 보통 몇 시간 놀까?', ['1~2시간', '반나절', '하루 종일', '밤새도록'], '⌛', ['🕐', '🌗', '🌞', '🌙']],
+  ['u', '우리가 싸운다면 먼저 연락하는 쪽은?', ['나', '너', '동시에', '싸운 적 없음'], '📞', ['🙋', '👉', '🤝', '🕊️']],
+  ['u', '네 생일에 내가 주고 싶은 선물은?', ['편지', '기프티콘', '같이 밥 먹기', '깜짝 파티'], '🎂', ['✉️', '🎁', '🍲', '🎉']],
+  ['u', '나는 너를 휴대폰에 뭐라고 저장했을까?', ['이름 그대로', '별명', '이모티콘과 함께', '비밀'], '📇', ['📛', '🏷️', '😊', '🤫']],
+  ['u', '내가 힘들 때 제일 먼저 찾는 사람은?', ['너', '가족', '다른 친구', '혼자 이겨 낸다'], '🆘', ['💌', '🏠', '👥', '💪']],
+  ['i', '복권 1등에 당첨되면 나는?', ['집부터 산다', '세계 여행', '일단 저축', '친구들에게 한턱'], '💰', ['🏠', '🌍', '🏦', '🍻']],
+  ['i', '하루 동안 투명 인간이 되면 나는?', ['몰래 여행', '하루 종일 잠', '친구 몰래 지켜보기', '아무것도 안 한다'], '🕶️', ['🧳', '😴', '👀', '🛋️']],
+  ['i', '무인도에 하나만 가져간다면?', ['휴대폰', '라면', '친구', '칼'], '🏝️', ['📱', '🍜', '👫', '🔪']],
+  ['i', '좀비가 나타나면 나는?', ['맨 앞에서 싸운다', '숨는다', '제일 먼저 물린다', '리더가 된다'], '🧟', ['⚔️', '🙈', '😵', '👑']],
+  ['i', '다시 태어난다면 나는?', ['고양이', '부자 집 강아지', '나무', '다시 나'], '👶', ['🐱', '🐕', '🌳', '🙂']],
+  ['i', '평생 하나만 먹어야 한다면?', ['밥', '빵', '면', '고기'], '🍴', ['🍚', '🍞', '🍜', '🥩']],
+  ['i', '초능력을 하나 고른다면?', ['순간 이동', '시간 멈추기', '마음 읽기', '하늘 날기'], '🦸', ['🌀', '⏸️', '💭', '🕊️']],
+  ['i', '타임머신을 타면 나는?', ['과거로', '미래로', '안 탄다', '공룡 보러'], '🚀', ['⏪', '⏩', '🙅', '🦖']]
 ];
 /* 처음 만들 때 고르는 순서 — 갈래가 고르게 섞이도록 갈래별로 하나씩 돌아가며 뽑는다 */
 const CAT_ORDER = ['f', 'h', 'p', 'u', 'i'];
@@ -1079,6 +1110,12 @@ const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDon
    링크에는 질문 모음에서 고친 데 없이 가져온 문제는 [번호, 정답]만, 고친 문제는 글자를 통째로 싣는다
    ════════════════════════════════════════════════════════════ */
 const MAXQ = 20, MINQ = 3;
+/* ── 그림 ── 질문 그림은 질문 모음의 것(직접 쓴 문제는 ✏️), 보기 그림은 보기 글자가 질문 모음 그대로일 때만 */
+const qEmo = q => q.b != null && BANK[q.b] ? BANK[q.b][3] : '✏️';
+const oEmo = (q, j) => q.b != null && BANK[q.b] && q.o[j] === BANK[q.b][2][j] ? BANK[q.b][4][j] : '';
+const catEmo = q => CAT_E[q.c] || CAT_E.x;
+function qIllHtml(q, cls) { return '<span class="' + (cls || 'qill') + '" aria-hidden="true"><span class="m">' + qEmo(q) + '</span><span class="b">' + catEmo(q) + '</span></span>'; }
+const oeHtml = (q, j) => { const e = oEmo(q, j); return e ? '<span class="oem" aria-hidden="true">' + e + '</span>' : ''; };
 function fromBank(id) { const b = BANK[id]; return { b: id, c: b[0], t: b[1], o: b[2].slice(), a: -1 }; }
 function sameAsBank(q) {
   if (q.b == null || !BANK[q.b]) return false;
@@ -1086,7 +1123,7 @@ function sameAsBank(q) {
   return q.t === b[1] && q.o.every((x, i) => x === b[2][i]);
 }
 function encodeQuiz(z) {
-  return pack({ v: 1, i: z.i, n: z.n, q: z.q.map(q => sameAsBank(q) ? [q.b, q.a] : [q.t].concat(q.o, [q.a])) });
+  return pack({ v: 1, i: z.i, n: z.n, q: z.q.map(q => sameAsBank(q) ? [q.b, q.a] : [q.t].concat(q.o, [q.a], q.b != null && BANK[q.b] ? [q.b] : [])) });
 }
 function decodeQuiz(code) {
   const o = unpack(code);
@@ -1097,8 +1134,12 @@ function decodeQuiz(code) {
     if (it.length === 2) {
       const b = BANK[it[0]]; if (!b) return null;
       q.push({ b: it[0], c: b[0], t: b[1], o: b[2].slice(), a: it[1] | 0 });
-    } else if (it.length === 6) {
-      q.push({ c: 'x', t: String(it[0]).slice(0, 80), o: it.slice(1, 5).map(x => String(x).slice(0, 40)), a: it[5] | 0 });
+    } else if (it.length === 6 || it.length === 7) {
+      /* 7칸이면 질문 모음에서 가져와 고친 문제 — 질문 그림과 고치지 않은 보기 그림을 잇는다 */
+      const bid = it.length === 7 && BANK[it[6]] ? it[6] : null;
+      const nq = { c: bid == null ? 'x' : BANK[bid][0], t: String(it[0]).slice(0, 80), o: it.slice(1, 5).map(x => String(x).slice(0, 40)), a: it[5] | 0 };
+      if (bid != null) nq.b = bid;
+      q.push(nq);
     } else return null;
     if (q[q.length - 1].a < 0 || q[q.length - 1].a > 3) return null;
   }
@@ -1163,10 +1204,10 @@ function renderEdit() {
       '<span class="qeb"><button class="mini" type="button" data-act="swap" aria-label="' + (i + 1) + '번 다른 질문으로 바꾸기">🔄 바꾸기</button>' +
       '<button class="mini" type="button" data-act="blank" aria-label="' + (i + 1) + '번 직접 쓰기">✏️ 직접</button>' +
       (draft.q.length > MINQ ? '<button class="mini" type="button" data-act="del" aria-label="' + (i + 1) + '번 지우기">✕</button>' : '') + '</span></div>' +
-      '<input class="qin" type="text" maxlength="60" value="' + esc(q.t) + '" placeholder="질문을 쓰세요 (예: 내가 제일 좋아하는 간식은?)" aria-label="' + (i + 1) + '번 질문">' +
+      '<div class="qinrow">' + qIllHtml(q, 'qill sm') + '<input class="qin" type="text" maxlength="60" value="' + esc(q.t) + '" placeholder="질문을 쓰세요 (예: 내가 제일 좋아하는 간식은?)" aria-label="' + (i + 1) + '번 질문"></div>' +
       '<div class="oes" role="radiogroup" aria-label="' + (i + 1) + '번 정답 고르기">' + q.o.map((o, j) =>
         '<div class="oe' + (q.a === j ? ' on' : '') + '"><button type="button" class="ok" role="radio" aria-checked="' + (q.a === j) + '" data-j="' + j + '" aria-label="' + MARKS[j] + ' 정답으로">' + (q.a === j ? '✓' : MARKS[j]) + '</button>' +
-        '<input class="oin" type="text" maxlength="30" value="' + esc(o) + '" data-j="' + j + '" placeholder="보기 ' + (j + 1) + '" aria-label="' + (i + 1) + '번 보기 ' + (j + 1) + '"></div>').join('') + '</div>' +
+        '<span class="oinw">' + oeHtml(q, j) + '<input class="oin" type="text" maxlength="30" value="' + esc(o) + '" data-j="' + j + '" placeholder="보기 ' + (j + 1) + '" aria-label="' + (i + 1) + '번 보기 ' + (j + 1) + '"></span></div>').join('') + '</div>' +
       '<p class="qeh2">' + (q.a < 0 ? '👆 동그라미를 눌러 <b>내 답(정답)</b>을 골라 주세요' : '정답: <b>' + MARKS[q.a] + ' ' + esc(q.o[q.a]) + '</b>') + '</p></div>';
   }).join('');
   $('addQ').disabled = draft.q.length >= MAXQ;
@@ -1214,6 +1255,9 @@ function editEvents() {
     if (el.classList.contains('qin')) q.t = el.value;
     else if (el.classList.contains('oin')) {
       q.o[+el.dataset.j] = el.value;
+      const w = el.parentNode; const e = oEmo(q, +el.dataset.j); let sp = w.querySelector('.oem');
+      if (e && !sp) { sp = document.createElement('span'); sp.className = 'oem'; sp.setAttribute('aria-hidden', 'true'); w.insertBefore(sp, el); }
+      if (sp) { if (e) sp.textContent = e; else sp.remove(); }
       if (q.a === +el.dataset.j) card.querySelector('.qeh2').innerHTML = '정답: <b>' + MARKS[q.a] + ' ' + esc(el.value) + '</b>';
     }
     if (q.b != null && !sameAsBank(q)) card.querySelector('.qcat').textContent = (CATS[q.c] || '') + ' · 고침';
@@ -1284,7 +1328,7 @@ function renderBoard(m) {
     const pct = Math.round(s.k / s.t * 100), g = grade(pct);
     const det = cur && s.a && s.a.length === cur.q.length ? '<div class="rdet">' + cur.q.map((q, i) => {
       const x = +s.a[i]; const ok = x === q.a;
-      return '<span class="' + (ok ? 'o' : 'x') + '" title="' + esc(q.t) + '">' + (i + 1) + (ok ? ' ⭕' : ' ❌ ' + esc(q.o[x] || '')) + '</span>';
+      return '<span class="' + (ok ? 'o' : 'x') + '" title="' + esc(q.t) + '">' + (i + 1) + ' ' + qEmo(q) + (ok ? ' ⭕' : ' ❌ ' + (oEmo(q, x) ? oEmo(q, x) + ' ' : '') + esc(q.o[x] || '')) + '</span>';
     }).join('') + '</div>' : '';
     return '<li><details><summary><span class="rk">' + (medal[r] || (r + 1)) + '</span><span class="rn">' + esc(s.n) + '</span>' +
       '<span class="rs">' + s.k + ' / ' + s.t + '</span><span class="rg" style="color:' + g.c + '">' + g.e + ' ' + g.n + '</span></summary>' +
@@ -1338,9 +1382,10 @@ function drawQ() {
   $('qWho').textContent = '출제 ' + z.n;
   $('qScore').textContent = '맞힌 문제 ' + take.k;
   $('qText').textContent = q.t;
+  $('qIll').innerHTML = qIllHtml(q);
   $('qFb').className = 'qfb hide';
   $('qNext').classList.add('hide');
-  $('opts').innerHTML = q.o.map((o, j) => '<button class="opt" type="button" role="radio" aria-checked="false" data-j="' + j + '"><span class="om">' + MARKS[j] + '</span><span class="ot">' + esc(o) + '</span></button>').join('');
+  $('opts').innerHTML = q.o.map((o, j) => '<button class="opt" type="button" role="radio" aria-checked="false" data-j="' + j + '"><span class="om">' + MARKS[j] + '</span>' + (oEmo(q, j) ? '<span class="oe2" aria-hidden="true">' + oEmo(q, j) + '</span>' : '') + '<span class="ot">' + esc(o) + '</span></button>').join('');
   const f = $('opts').querySelector('.opt'); if (f && document.activeElement && document.activeElement.closest && document.activeElement.closest('#qCard')) f.focus({ preventScroll: true });
 }
 const RIGHT = ['역시! 딱 맞혔어요', '정답! 잘 아는데요', '맞아요, 바로 그거예요', '찐친의 촉 👍'];
@@ -1361,7 +1406,7 @@ function pickOpt(j) {
   const pool = ok ? RIGHT : WRONG;
   $('qFb').className = 'qfb ' + (ok ? 'good' : 'bad');
   $('qFb').innerHTML = (ok ? '⭕ ' : '❌ ') + pool[(take.i + take.k) % pool.length] +
-    (ok ? '' : ' · ' + esc(take.z.n) + '의 답은 <b>' + MARKS[q.a] + ' ' + esc(q.o[q.a]) + '</b>');
+    (ok ? '' : ' · ' + esc(take.z.n) + '의 답은 <b>' + MARKS[q.a] + ' ' + (oEmo(q, q.a) ? oEmo(q, q.a) + ' ' : '') + esc(q.o[q.a]) + '</b>');
   $('qScore').textContent = '맞힌 문제 ' + take.k;
   $('qBar').style.width = ((take.i + 1) / take.z.q.length * 100) + '%';
   const last = take.i === take.z.q.length - 1;
@@ -1403,8 +1448,9 @@ function showResult(rec) {
   $('rGauge').style.background = g.c;
   $('rList').innerHTML = z.q.map((q, i) => {
     const x = +rec.a[i], ok = x === q.a;
-    return '<li class="' + (ok ? 'o' : 'x') + '"><span class="rq"><b>' + (i + 1) + '.</b> ' + esc(q.t) + '</span>' +
-      '<span class="ra">' + (ok ? '⭕ ' + esc(q.o[q.a]) : '❌ 내 답 ' + esc(q.o[x]) + ' → 정답 <b>' + esc(q.o[q.a]) + '</b>') + '</span></li>';
+    const ow = j => (oEmo(q, j) ? oEmo(q, j) + ' ' : '') + esc(q.o[j]);
+    return '<li class="' + (ok ? 'o' : 'x') + '">' + qIllHtml(q, 'qill xs') + '<span class="rbody"><span class="rq"><b>' + (i + 1) + '.</b> ' + esc(q.t) + '</span>' +
+      '<span class="ra">' + (ok ? '⭕ ' + ow(q.a) : '❌ 내 답 ' + ow(x) + ' → 정답 <b>' + ow(q.a) + '</b>') + '</span></span></li>';
   }).join('');
   const self = !!myQuizzes()[z.i];
   $('rSelf').classList.toggle('hide', !self);
@@ -1570,7 +1616,7 @@ function initApp() {
 /* ════════════════════════════════════════════════════════════
    그림 — 우정고사 시험지(A4 · 정답지) · 찐친 인증서
    ════════════════════════════════════════════════════════════ */
-const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
 const EMOJI_FONT = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
 function wrapLines(ctx, text, maxW) {
   const words = String(text).split(/(\s+)/);
@@ -1592,7 +1638,7 @@ function wrapLines(ctx, text, maxW) {
 function examItem(ctx, q, i, x, y, w, f, withKey, draw) {
   ctx.font = '700 ' + f + 'px ' + FONT;
   const lh = Math.round(f * 1.42);
-  const lines = wrapLines(ctx, (i + 1) + '. ' + q.t, w);
+  const lines = wrapLines(ctx, (i + 1) + '. ' + qEmo(q) + ' ' + q.t, w);
   let h = 0;
   if (draw) { ctx.fillStyle = '#111'; lines.forEach((l, k) => ctx.fillText(l, x, y + k * lh)); }
   h += lines.length * lh + Math.round(f * 0.35);
@@ -1600,7 +1646,7 @@ function examItem(ctx, q, i, x, y, w, f, withKey, draw) {
   const of = Math.round(f * 0.9);
   ctx.font = '500 ' + of + 'px ' + FONT;
   const half = (w - 20) / 2;
-  const two = q.o.every(o => ctx.measureText(MARKS[0] + ' ' + o).width <= half - 24);
+  const two = q.o.every((o, j) => ctx.measureText(MARKS[0] + ' ' + (oEmo(q, j) ? oEmo(q, j) + ' ' : '') + o).width <= half - 24);
   const olh = Math.round(of * 1.55);
   q.o.forEach((o, j) => {
     const ox = x + 14 + (two ? (j % 2) * half : 0);
@@ -1608,7 +1654,7 @@ function examItem(ctx, q, i, x, y, w, f, withKey, draw) {
     if (!draw) return;
     ctx.font = '500 ' + of + 'px ' + FONT;
     ctx.fillStyle = '#222';
-    const txt = MARKS[j] + ' ' + o;
+    const txt = MARKS[j] + ' ' + (oEmo(q, j) ? oEmo(q, j) + ' ' : '') + o;
     const fit = wrapLines(ctx, txt, (two ? half : w) - 18)[0];
     ctx.fillText(fit + (fit.length < txt.length ? '…' : ''), ox, oy);
     if (withKey && j === q.a) {           /* 정답지 — 빨간 동그라미 */
